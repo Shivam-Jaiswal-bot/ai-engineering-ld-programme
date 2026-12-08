@@ -5,6 +5,15 @@
 *.pem
 *.key
 
+# Node
+node_modules/
+npm-debug.log*
+coverage/
+
+# Local tooling state
+.claude-flow/
+.claude/settings.local.json
+
 # Python
 __pycache__/
 *.py[cod]
