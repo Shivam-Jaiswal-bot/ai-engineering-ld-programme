@@ -2,7 +2,7 @@
  * Extract plain text from a LangChain message.
  *
  * An AIMessage is an object, not a string. Its `content` is either a string
- * or an array of content blocks. Gemini models can return several kinds of
+ * or an array of content blocks. Models (Gemini, OpenAI) can return several kinds of
  * blocks (text, thinking/reasoning, tool calls), so we keep only `text`
  * blocks — never internal reasoning or tool payloads.
  */

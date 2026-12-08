@@ -22,7 +22,7 @@ try {
 // Composition root: everything is created once here and reused per request.
 const { lookup, availableTopics } = createUniversityLookup(UNIVERSITY_INFORMATION);
 const agent = createHelpdeskAgent({
-  model: createChatModel({ apiKey: config.geminiApiKey, model: config.geminiModel }),
+  model: createChatModel({ provider: config.provider, apiKey: config.apiKey, model: config.model }),
   tools: [createUniversityTool({ lookup, availableTopics })],
   availableTopics,
 });
@@ -30,7 +30,7 @@ const app = createApp({ chatService: createChatService({ agent, timeoutMs: confi
 
 const server = app.listen(config.port, () => {
   console.log(`University Helpdesk Agent listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.geminiModel} (API key loaded, not printed)`);
+  console.log(`Provider: ${config.provider} | Model: ${config.model} (API key loaded, not printed)`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {

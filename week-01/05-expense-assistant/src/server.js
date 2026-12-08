@@ -21,14 +21,14 @@ try {
 
 const store = createExpenseStore(EXPENSES);
 const agent = createExpenseAgent({
-  model: createChatModel({ apiKey: config.geminiApiKey, model: config.geminiModel }),
+  model: createChatModel({ provider: config.provider, apiKey: config.apiKey, model: config.model }),
   tools: createExpenseTools({ store, budget: MONTHLY_BUDGET, currency: CURRENCY }),
 });
 const app = createApp({ chatService: createChatService({ agent, timeoutMs: config.timeoutMs }) });
 
 const server = app.listen(config.port, () => {
   console.log(`Smart Expense Assistant listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.geminiModel} (API key loaded, not printed)`);
+  console.log(`Provider: ${config.provider} | Model: ${config.model} (API key loaded, not printed)`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {

@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/Shivam-Jaiswal-bot/ai-engineering-ld-programme/actions/workflows/ci.yml/badge.svg)](https://github.com/Shivam-Jaiswal-bot/ai-engineering-ld-programme/actions/workflows/ci.yml)
 
-Assignments and project implementations for the AI Engineering course (L&D Programme), built with Node.js, Express, the Gemini SDK, LangChain, Tavily and Zod.
+Assignments and project implementations for the AI Engineering course (L&D Programme), built with Node.js, Express, OpenAI (default) or Gemini, LangChain, Tavily and Zod.
 
 ## Progress
 
 | Week | Topics | Assignments |
 | --- | --- | --- |
-| [Week 1](week-01/README.md) | Gemini SDK, LangChain, Tavily, custom tools, AI agents | 6 / 6 (all bonuses done) |
+| [Week 1](week-01/README.md) | LLM SDKs (OpenAI / Gemini), LangChain, Tavily, custom tools, AI agents | 6 / 6 (all bonuses done) |
 
 ## Structure
 

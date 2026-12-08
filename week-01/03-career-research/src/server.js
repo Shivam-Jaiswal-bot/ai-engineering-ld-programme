@@ -19,14 +19,14 @@ try {
 const agent = createCareerAgent({
   // Slightly higher temperature than the fact-lookup agents: the roadmap and
   // project ideas benefit from some variety. Facts are still search-grounded.
-  model: createChatModel({ apiKey: config.geminiApiKey, model: config.geminiModel, temperature: 0.3 }),
+  model: createChatModel({ provider: config.provider, apiKey: config.apiKey, model: config.model, temperature: 0.3 }),
   tools: [createSearchTool({ apiKey: config.tavilyApiKey })],
 });
 const app = createApp({ careerService: createCareerService({ agent, timeoutMs: config.timeoutMs }) });
 
 const server = app.listen(config.port, () => {
   console.log(`Career Research Assistant listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.geminiModel} (Gemini and Tavily keys loaded, not printed)`);
+  console.log(`Provider: ${config.provider} | Model: ${config.model} (LLM and Tavily keys loaded, not printed)`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {

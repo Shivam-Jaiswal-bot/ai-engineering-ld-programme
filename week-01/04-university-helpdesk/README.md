@@ -14,12 +14,12 @@ Zod validation ──invalid──▶ 400
    │
    ▼
 createAgent loop:
-   Gemini decides  ──▶ get_university_information({ topic: "fees" })   (Zod-validated args)
+   LLM decides     ──▶ get_university_information({ topic: "fees" })   (Zod-validated args)
                          │
                          ▼
                    lookup.js  (plain JS, O(1) Map lookup, aliases, not-found result)
                          │
-   Gemini answers  ◀─────┘   (may call the tool several times for multi-topic questions)
+   LLM answers     ◀─────┘   (may call the tool several times for multi-topic questions)
    │
    ▼
 200 { "response": "…" }      (only the final AI text; tool traffic is logged, never returned)
@@ -30,7 +30,7 @@ createAgent loop:
 ```bash
 npm install                                  # at repo root
 cd week-01/04-university-helpdesk
-cp .env.example .env                         # GEMINI_API_KEY, GEMINI_MODEL (no Tavily needed)
+cp .env.example .env                         # OPENAI_API_KEY (or Gemini); no Tavily needed
 npm start                                    # http://localhost:3004
 npm run demo                                 # all acceptance prompts
 npm test
@@ -72,7 +72,7 @@ Responses: **200** `{ "response": "…" }` · **400** invalid prompt · **502** 
 - **Topic names are in the system prompt, policies are not.** If the policies were in the prompt, the model could answer without the tool, and answers wouldn't change when the data does. A test asserts that no policy text appears in the system prompt.
 - **Semantic matching is the model's job; exact retrieval is ours.** The model maps "Can I enter at 9 PM?" to `library`. `lookup.js` does exact matching plus a small alias table (`exams` → `examination`) as a safety net.
 - **Zod validates *shape*, not *truth*.** A valid `topic` string can still be unknown, which is why there's an explicit `found:false` result.
-- **Integration tests use the real agent runtime.** `fakeModel()` scripts Gemini's decisions, but `createAgent`, tool execution, the Zod tool and the lookup are all real, so the tests prove the tool really runs.
+- **Integration tests use the real agent runtime.** `fakeModel()` scripts the LLM's decisions, but `createAgent`, tool execution, the Zod tool and the lookup are all real, so the tests prove the tool really runs.
 - **`recursionLimit`** caps the model⇄tool loop. A test simulates a model that never stops calling tools and expects 502 rather than an infinite bill.
 
-*Would changing the starter data change the answer without retraining Gemini?* Yes, and `tests/lookup.test.js` shows it: the agent reads the data at request time.
+*Would changing the starter data change the answer without retraining the model?* Yes, and `tests/lookup.test.js` shows it: the agent reads the data at request time.

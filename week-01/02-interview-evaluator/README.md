@@ -1,6 +1,6 @@
 # Assignment 02 — AI Interview Feedback System
 
-**Difficulty:** Easy–Medium · **Primary concept:** LangChain `ChatGoogle` + `llm.invoke()`
+**Difficulty:** Easy–Medium · **Primary concept:** LangChain `llm.invoke()` (`ChatOpenAI` by default, `ChatGoogle` optional)
 
 Evaluates a candidate's interview answer. It returns a 0–10 score, a verdict, strengths, missing concepts, an improved answer and one follow-up question. The **bonus** optional reference answer is supported.
 
@@ -33,7 +33,7 @@ rubric.js  normalise → check contract ──────┘
 ```bash
 npm install                                  # at repo root
 cd week-01/02-interview-evaluator
-cp .env.example .env                         # GEMINI_API_KEY, GEMINI_MODEL
+cp .env.example .env                         # OPENAI_API_KEY (default) or LLM_PROVIDER=gemini + GEMINI_API_KEY
 npm start                                    # http://localhost:3002
 npm run demo                                 # all acceptance cases
 npm test                                     # offline tests
@@ -79,7 +79,7 @@ All four required fields must be non-empty strings; whitespace-only values are r
   - the verdict is a known value.
 
   A malformed reply is retried once, then the request fails with 502. This trades one extra call, in rare cases, for a response contract clients can rely on.
-- **Normalisation before validation.** Gemini often bolds labels (`**Score:**`). Stripping markdown first avoids pointless retries.
+- **Normalisation before validation.** Models often bold labels (`**Score:**`). Stripping markdown first avoids pointless retries.
 - **`extractText()`.** An `AIMessage` is an object whose `content` may be a string or an array of blocks (text, thinking, …). Only `text` blocks are returned, so internal reasoning never leaks.
 
 **Alternative:** `llm.withStructuredOutput(zodSchema)` would return typed JSON and remove the parsing. It's a good production choice, but the brief asks for `invoke()` and a single text `response` field.

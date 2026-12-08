@@ -3,7 +3,7 @@ import { TavilySearch } from "@langchain/tavily";
 import { SYSTEM_PROMPT } from "./prompt.js";
 
 /**
- * Tavily retrieves web pages; Gemini interprets them. These options shape
+ * Tavily retrieves web pages; the LLM interprets them. These options shape
  * the search (how many results, how deep). They do not make any individual
  * result true, which is why grounding checks still run afterwards.
  */

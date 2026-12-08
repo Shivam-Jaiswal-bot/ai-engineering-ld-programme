@@ -37,7 +37,7 @@ grounding.js: strip URLs not returned by search; disclose if every attempted sea
 ```bash
 npm install                                  # at repo root
 cd week-01/06-shopping-advisor
-cp .env.example .env                         # GEMINI_API_KEY, GEMINI_MODEL, TAVILY_API_KEY
+cp .env.example .env                         # OPENAI_API_KEY (or Gemini), TAVILY_API_KEY
 npm start                                    # http://localhost:3006
 npm run demo                                 # watch the server log: internal queries show NO tavily_search
 npm test

@@ -22,7 +22,7 @@ export function createEvaluationService({ llm, timeoutMs = 30_000, maxAttempts =
         try {
           aiMessage = await llm.invoke(messages, { signal: AbortSignal.timeout(timeoutMs) });
         } catch (error) {
-          throw new UpstreamError("Gemini (LangChain) request failed", { cause: error });
+          throw new UpstreamError("LLM (LangChain) request failed", { cause: error });
         }
 
         const text = normalizeEvaluation(extractText(aiMessage));

@@ -21,7 +21,7 @@ Zod validation ──invalid──▶ 400
 buildUserMessage()   today's date + roadmap length + <student_profile>…</student_profile>
    │
    ▼
-createAgent loop:  Gemini ──tool call──▶ tavily_search ──results──▶ Gemini ──▶ … ──▶ final answer
+createAgent loop:  LLM ──tool call──▶ tavily_search ──results──▶ LLM ──▶ … ──▶ final answer
    │               (recursionLimit 20, 60 s timeout; every executed search is logged)
    ▼
 grounding.js (deterministic, after the agent)
@@ -37,7 +37,7 @@ grounding.js (deterministic, after the agent)
 ```bash
 npm install                                  # at repo root
 cd week-01/03-career-research
-cp .env.example .env                         # GEMINI_API_KEY, GEMINI_MODEL, TAVILY_API_KEY
+cp .env.example .env                         # OPENAI_API_KEY (or Gemini), TAVILY_API_KEY
 npm start                                    # http://localhost:3003
 npm run demo                                 # all profiles; watch the server log for tavily_search calls
 CASE=backend npm run demo                    # a single case
@@ -70,7 +70,7 @@ Response sections: **1** market requirements · **2** existing strengths · **3*
 | --- | --- |
 | 200 | `{ "response": "…" }` |
 | 400 | Validation failure, e.g. missing `targetRole` or `currentSkills: "js"` |
-| 502 | Gemini failed or returned no final answer |
+| 502 | The LLM (OpenAI/Gemini) failed or returned no final answer |
 
 A Tavily failure is **not** a 502. The agent still answers, and the response ends with an explicit disclosure that market claims are unverified (spec: "clear error **or disclosure**").
 

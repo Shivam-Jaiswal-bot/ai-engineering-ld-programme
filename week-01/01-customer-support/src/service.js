@@ -17,11 +17,11 @@ export function createSupportService({ generate, policies = COMPANY_POLICIES }) 
       try {
         text = await generate({ systemInstruction, userContent });
       } catch (error) {
-        throw new UpstreamError("Gemini request failed", { cause: error });
+        throw new UpstreamError("LLM request failed", { cause: error });
       }
 
       const reply = typeof text === "string" ? text.trim() : "";
-      if (!reply) throw new UpstreamError("Gemini returned an empty reply");
+      if (!reply) throw new UpstreamError("LLM returned an empty reply");
       return reply;
     },
   };

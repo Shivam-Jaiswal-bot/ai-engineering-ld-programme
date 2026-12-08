@@ -6,7 +6,7 @@ import { parseRequest } from "./validation.js";
 /**
  * App factory: builds the Express app from injected dependencies and does
  * NOT call listen(). Tests create an app with a fake service; server.js
- * creates one with the real Gemini-backed service.
+ * creates one with the real LLM-backed service (OpenAI or Gemini).
  */
 export function createApp({ supportService, logger = console }) {
   const app = express();

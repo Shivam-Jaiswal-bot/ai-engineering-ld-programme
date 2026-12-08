@@ -19,14 +19,14 @@ try {
 }
 
 const agent = createShoppingAgent({
-  model: createChatModel({ apiKey: config.geminiApiKey, model: config.geminiModel }),
+  model: createChatModel({ provider: config.provider, apiKey: config.apiKey, model: config.model }),
   tools: [...createStoreTools({ products: PRODUCTS, currency: CURRENCY }), createSearchTool({ apiKey: config.tavilyApiKey })],
 });
 const app = createApp({ chatService: createChatService({ agent, timeoutMs: config.timeoutMs }) });
 
 const server = app.listen(config.port, () => {
   console.log(`Shopping Advisor Agent listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.geminiModel} (Gemini and Tavily keys loaded, not printed)`);
+  console.log(`Provider: ${config.provider} | Model: ${config.model} (LLM and Tavily keys loaded, not printed)`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {

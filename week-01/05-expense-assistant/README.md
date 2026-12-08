@@ -31,7 +31,7 @@ agent.invoke(messages, { context: { allowWrites } })   ◀── permission come
 ```bash
 npm install                                  # at repo root
 cd week-01/05-expense-assistant
-cp .env.example .env                         # GEMINI_API_KEY, GEMINI_MODEL
+cp .env.example .env                         # OPENAI_API_KEY (default) or LLM_PROVIDER=gemini + GEMINI_API_KEY
 npm start                                    # http://localhost:3005
 npm run demo
 npm test

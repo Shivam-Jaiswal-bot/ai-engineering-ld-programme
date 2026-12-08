@@ -15,12 +15,12 @@ try {
   process.exit(1);
 }
 
-const llm = createChatModel({ apiKey: config.geminiApiKey, model: config.geminiModel });
+const llm = createChatModel({ provider: config.provider, apiKey: config.apiKey, model: config.model, temperature: 0.2 });
 const app = createApp({ evaluationService: createEvaluationService({ llm, timeoutMs: config.timeoutMs }) });
 
 const server = app.listen(config.port, () => {
   console.log(`Interview Feedback System listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.geminiModel} (API key loaded, not printed)`);
+  console.log(`Provider: ${config.provider} | Model: ${config.model} (API key loaded, not printed)`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
