@@ -1,4 +1,5 @@
 import { UpstreamError, ValidationError } from "./errors.js";
+import { redactSecrets } from "./redact.js";
 
 export function notFoundHandler(req, res) {
   res.status(404).json({ error: `Route ${req.method} ${req.path} not found` });
@@ -7,7 +8,8 @@ export function notFoundHandler(req, res) {
 /**
  * Central error → HTTP mapping. Client-facing messages are deliberately
  * generic for upstream failures; the real cause is only written to the
- * server log so provider details (or keys in URLs) never leak to clients.
+ * server log (with credentials redacted) so provider details never leak
+ * to clients and keys never reach the logs.
  */
 export function createErrorHandler(logger = console) {
   // Express recognises error middleware by its four-parameter signature,
@@ -23,10 +25,10 @@ export function createErrorHandler(logger = console) {
       return res.status(413).json({ error: "Request body is too large" });
     }
     if (err instanceof UpstreamError) {
-      logger.error(`[upstream] ${err.message}: ${err.cause?.message ?? "no further detail"}`);
+      logger.error(redactSecrets(`[upstream] ${err.message}: ${err.cause?.message ?? "no further detail"}`));
       return res.status(502).json({ error: "AI service failed. Please try again later." });
     }
-    logger.error("[unhandled]", err);
+    logger.error(redactSecrets(`[unhandled] ${err?.stack ?? err}`));
     return res.status(500).json({ error: "Internal server error" });
   };
 }

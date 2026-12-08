@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { UpstreamError } from "./errors.js";
+import { redactSecrets } from "./redact.js";
 import { extractText } from "./text.js";
 
 const PREVIEW_CHARS = 240;
@@ -63,7 +64,7 @@ export async function runAgent(agent, prompt, { logger = console, timeoutMs = 45
 
   logger.info(`[agent ${requestId}] finished in ${Date.now() - startedAt} ms with ${trace.length} tool call(s)`);
   trace.forEach((step, i) => {
-    logger.info(`[agent ${requestId}]   ${i + 1}. ${step.name}(${JSON.stringify(step.args)}) [${step.status}] → ${preview(step.output)}`);
+    logger.info(redactSecrets(`[agent ${requestId}]   ${i + 1}. ${step.name}(${JSON.stringify(step.args)}) [${step.status}] → ${preview(step.output)}`));
   });
 
   const finalMessage = messages.at(-1);
