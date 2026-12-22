@@ -3,7 +3,7 @@
 | # | Assignment | Folder | Primary concept | Status |
 | --- | --- | --- | --- | --- |
 | 01 | Personalized AI Study Plan Generator | [01-study-plan](01-study-plan/README.md) | Dynamic prompts, preview → confirm, stale-preview 409 | ✅ |
-| 02 | AI Interview Preparation Workspace | 02-interview-prep | Multiple AI services, saved context, feedback history | ⏳ |
+| 02 | AI Interview Preparation Workspace | [02-interview-prep](02-interview-prep/README.md) | Multiple AI services, saved context, feedback history | ✅ |
 | 03 | AI Project Submission Review Dashboard | 03-project-reviewer | Rubric-grounded drafts, human approval | ⏳ |
 
 Shared conventions (each folder is self-contained so it can be graded on its own):
