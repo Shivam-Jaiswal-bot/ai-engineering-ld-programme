@@ -11,6 +11,14 @@ jobs:
     strategy:
       matrix:
         node-version: [20, 22]
+    # Week 2+ persistence is tested against a real MongoDB (only the LLM is faked).
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      MONGODB_URI_TEST: mongodb://127.0.0.1:27017
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      # Tests are fully offline: LLM and search calls are replaced with
-      # scripted fakes, so no API keys are needed in CI.
+      # LLM and search calls are replaced with scripted fakes, so no API keys
+      # are needed in CI. MongoDB comes from the service container above.
       - run: npm test
+      - run: npm run build

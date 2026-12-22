@@ -5,15 +5,20 @@
   "description": "AI Engineering L&D Programme assignments (npm workspaces root).",
   "type": "module",
   "workspaces": [
-    "week-01/*"
+    "week-01/*",
+    "week-02/*/server",
+    "week-02/*/client",
+    "week-03/*/server",
+    "week-03/*/client"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "scripts": {
     "test": "npm test --workspaces --if-present",
     "lint": "eslint .",
-    "check": "npm run lint && npm test"
+    "check": "npm run lint && npm test",
+    "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
