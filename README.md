@@ -9,7 +9,7 @@ Assignments and project implementations for the AI Engineering course (L&D Progr
 | Week | Topics | Assignments |
 | --- | --- | --- |
 | [Week 1](week-01/README.md) | LLM SDKs (OpenAI / Gemini), LangChain, Tavily, custom tools, AI agents | 6 / 6 (all bonuses done) |
-| [Week 2](week-02/README.md) | AI in MERN apps: dynamic prompts, preview/confirm, saved context, human approval | 2 / 3 |
+| [Week 2](week-02/README.md) | AI in MERN apps: dynamic prompts, preview/confirm, saved context, human approval | 3 / 3 |
 
 ## Structure
 
